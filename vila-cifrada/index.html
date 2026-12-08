@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Código Brasília</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+  <div id="tela-inicio" class="tela ativa">
+    <h1>CÓDIGO BRASÍLIA</h1>
+    <p>O <span class="grupo"></span> quer atacar as comunicações do Brasil.</p>
+    <p>Você é um agente de segurança digital.</p>
+    <button class="grande" onclick="irPara('tela-animal')">Começar</button>
+  </div>
+
+  <div id="tela-animal" class="tela larga">
+    <h2>Escolha seu agente</h2>
+    <div id="cartas"></div>
+  </div>
+
+  <div id="tela-vila" class="tela">
+    <div class="moldura">
+      <div class="mundo">
+        <canvas id="mapa" width="320" height="240"></canvas>
+        <div id="hud">
+          <span id="hud-nome"></span>
+          <div class="barra"><div id="barra-conf"></div></div>
+        </div>
+        <div id="missao"><b>MISSÃO</b><br><span id="missao-texto"></span></div>
+        <div id="dica-e">E: interagir</div>
+        <div id="caixa-dialogo">
+          <div id="dialogo-nome"></div>
+          <div id="dialogo-texto"></div>
+        </div>
+      </div>
+    </div>
+    <p>Setas ou WASD: andar &nbsp; E: falar e usar</p>
+  </div>
+
+  <div id="tela-bancada" class="tela">
+    <h2>Bancada de cifras</h2>
+    <p>Bilhete interceptado:</p>
+    <div class="bilhete" id="bilhete"></div>
+
+    <p>Gire a chave até a mensagem fazer sentido:</p>
+    <button onclick="mudar(-1)">-</button>
+    <span id="chave">0</span>
+    <button onclick="mudar(1)">+</button>
+
+    <p>Resultado:</p>
+    <div id="resultado" class="resultado"></div>
+
+    <p id="dica-texto"></p>
+    <button id="btn-dica" class="grande" onclick="usarDica()">Dica (Disfarce)</button>
+
+    <p id="msg-ok" class="ok">Você decifrou! O Grupo vai atacar o BANCO.</p>
+    <button id="btn-defesa" class="grande" disabled onclick="irParaDefesa()">Proteger o banco</button>
+  </div>
+
+  <div id="tela-defesa" class="tela">
+    <h2>Escolha a defesa</h2>
+    <p>Como proteger as cartas do banco?</p>
+    <p id="aviso-onca">Emboscada: o Grupo vai tentar testar as chaves uma por uma.</p>
+    <button class="grande" onclick="escolher('cesar')">
+      Cifra de César<br><br>Desloca as letras sempre do mesmo jeito
+    </button>
+    <button class="grande" onclick="escolher('embaralhado')">
+      Alfabeto embaralhado<br><br>Cada letra vira outra, sem regra fixa
+    </button>
+  </div>
+
+  <div id="tela-ataque" class="tela">
+    <h2>O Grupo ataca!</h2>
+    <div id="log"></div>
+    <div id="fim">
+      <p id="fim-texto"></p>
+      <button id="btn-fim" class="grande"></button>
+    </div>
+  </div>
+
+  <div id="tela-derrota" class="tela">
+    <h2 class="perigo">SISTEMA INVADIDO</h2>
+    <p id="derrota-texto"></p>
+    <button class="grande" onclick="reiniciar()">Tentar de novo</button>
+  </div>
+
+  <div id="tela-vitoria" class="tela">
+    <h2>VOCÊ PROTEGEU O BRASIL!</h2>
+    <div class="moldura">
+      <div class="mundo">
+        <canvas id="danca" width="320" height="240"></canvas>
+      </div>
+    </div>
+    <p>Por enquanto o país está seguro. Mas o <span class="grupo"></span> vai tentar de novo...</p>
+    <button class="grande" onclick="location.reload()">Jogar de novo</button>
+  </div>
+
+  <script src="jogo.js"></script>
+</body>
+</html>
