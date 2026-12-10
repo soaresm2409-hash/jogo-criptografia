@@ -1,0 +1,4 @@
+Arte usada no jogo
+- Tiny Town, por Kenney (kenney.nl) - licenca CC0, uso livre. Arquivo: img/tiles.png
+- Cozy Japan Asset Pack (versao gratuita), por PurBeurre (itch.io) - uso pessoal e prototipos;
+  nao redistribuir os arquivos. Arquivos: img/personagens.png, img/torii.png, img/lanterna.png
