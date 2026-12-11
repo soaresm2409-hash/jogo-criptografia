@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vila Cifrada — Guardiões da Muralha</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- ===== TELA 1: INÍCIO ===== -->
+<section id="tela-inicio" class="tela ativa">
+  <canvas id="cFundo" class="fundo" width="320" height="180"></canvas>
+  <div class="painel">
+    <div class="brasao">⚔</div>
+    <h1>Vila Cifrada</h1>
+    <p class="sub">Guardiões da Muralha</p>
+    <p class="sinopse">Ninjas invadiram a vila e roubaram as chaves do Pergaminho Mestre. Em cada turno, ataque com a cifra de César ou defenda a muralha com o RSA.</p>
+    <button id="btnIniciar" class="btn primario">Iniciar jornada</button>
+    <button id="btnComo" class="btn">Como jogar</button>
+  </div>
+  <div id="comoJogar" class="overlay" hidden>
+    <div class="pergaminho">
+      <h2>Como jogar</h2>
+      <ul>
+        <li>O jogo é por turnos. Em cada turno, escolha <b>Atacar</b> ou <b>Defender</b>.</li>
+        <li><b>Atacar (César):</b> decifre a palavra do ninja e envie. Acerto derruba 1 ninja, e os ninjas restantes revidam com 1 de dano na muralha.</li>
+        <li><b>Defender (RSA):</b> resolva os 4 cadeados. Ao concluir, a muralha ganha 1 de vida e bloqueia o ataque dos ninjas nesse turno.</li>
+        <li><b>Vitória:</b> derrube todos os ninjas da fase. <b>Derrota:</b> a muralha chegar a zero.</li>
+        <li><b>Controles:</b> teclado ou botões na tela. Enter confirma. Espaço ou Enter avança as falas.</li>
+      </ul>
+      <button id="btnFechaComo" class="btn">Voltar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TELA 2: JOGO ===== -->
+<section id="tela-jogo" class="tela">
+  <header class="hud">
+    <span id="hFase"></span>
+    <span id="hTurno"></span>
+    <span id="hMuralha"></span>
+    <span id="hInimigo"></span>
+  </header>
+
+  <canvas id="cena" width="320" height="180"></canvas>
+
+  <div id="dialogo" hidden>
+    <b id="falante"></b>
+    <span id="fala"></span>
+    <small>toque ou Espaço para continuar</small>
+  </div>
+
+  <div id="log" class="log"></div>
+
+  <div id="menuTurno" class="painel-jogo">
+    <p id="escolhaTxt"></p>
+    <div class="linha">
+      <button id="btnAtacar" class="btn primario">⚔ Atacar (César)<br><small>dano 1 · rápido</small></button>
+      <button id="btnDefender" class="btn">🛡 Defender (RSA)<br><small>repara 1 · bloqueia</small></button>
+    </div>
+    <div class="linha">
+      <button id="btnMenu" class="btn">Menu</button>
+    </div>
+  </div>
+
+  <div id="painelAtaque" class="painel-jogo" hidden>
+    <p id="enunciado"></p>
+    <div id="tabela"></div>
+    <div id="digitado"></div>
+    <div id="teclado"></div>
+    <div class="linha">
+      <button id="btnDicaA" class="btn">💡 Dica</button>
+      <button id="btnPergA" class="btn">📜 Pergaminho</button>
+      <button id="btnVoltaA" class="btn">Voltar</button>
+    </div>
+    <p id="msgA" class="msg"></p>
+  </div>
+
+  <div id="painelDefesa" class="painel-jogo" hidden>
+    <p id="enunciadoR"></p>
+    <div id="infoR"></div>
+    <div class="linha">
+      <input id="in1" type="number" inputmode="numeric">
+      <input id="in2" type="number" inputmode="numeric" hidden>
+      <button id="btnConf" class="btn primario">Confirmar</button>
+    </div>
+    <p id="msgR" class="msg"></p>
+    <p id="dicaR" class="dica" hidden></p>
+    <div id="calc" hidden>
+      <b>Calculadora do Escriba</b> (número elevado ao expoente, mod divisor)
+      <div class="linha">
+        <input id="cA" type="number" placeholder="número">
+        <span>elevado a</span>
+        <input id="cB" type="number" placeholder="expoente">
+        <span>mod</span>
+        <input id="cC" type="number" placeholder="divisor">
+        <button id="cGo" class="btn">=</button>
+        <b id="cRes"></b>
+      </div>
+    </div>
+    <div class="linha">
+      <button id="btnDicaR" class="btn">💡 Dica</button>
+      <button id="btnCalc" class="btn">🧮 Calculadora</button>
+      <button id="btnPergR" class="btn">📜 Pergaminho</button>
+      <button id="btnVoltaR" class="btn">Voltar</button>
+    </div>
+  </div>
+
+  <div id="tutorial" class="overlay" hidden>
+    <div class="pergaminho">
+      <h2 id="tutTit"></h2>
+      <p id="tutTxt"></p>
+      <div id="tutEx" class="exemplo"></div>
+      <button id="tutOk" class="btn">Entendi, vamos à luta!</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TELA 3: FIM ===== -->
+<section id="tela-fim" class="tela">
+  <div class="painel">
+    <div class="brasao" id="fimIcone">🏆</div>
+    <h1 id="fimTit"></h1>
+    <p id="fimTxt" class="sinopse"></p>
+    <ul id="fimStats" class="fim-lista"></ul>
+    <button id="btnNovo" class="btn primario">Jogar novamente</button>
+    <button id="btnMenu2" class="btn">Menu inicial</button>
+  </div>
+</section>
+
+<small>Vila Cifrada — jogo educativo de criptografia (César e RSA).<br>Personagens, castelo e muralha desenhados por código.</small>
+<script src="jogo.js"></script>
+</body>
+</html>
